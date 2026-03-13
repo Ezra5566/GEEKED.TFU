@@ -44,22 +44,24 @@ masterTl.to(".loader-progress", {
     y: -50,
     opacity: 0,
     duration: 1,
-    ease: "power3.out"
+    ease: "power4.out"
 }, "-=0.8")
 .fromTo(".hero-title .char", {
-    y: "110%"
+    y: "110%",
+    rotation: 10
 }, {
     y: "0%",
-    duration: 1.2,
-    stagger: 0.04,
+    rotation: 0,
+    duration: 1.5,
+    stagger: 0.05,
     ease: "expo.out"
-}, "-=1")
+}, "-=1.2")
 .to(".hero-subtitle", {
     opacity: 1,
     y: 0,
-    duration: 1,
-    ease: "power2.out"
-}, "-=0.5");
+    duration: 1.5,
+    ease: "power4.out"
+}, "-=1");
 
 // 3. Scroll Parallax for Hero Video
 gsap.to(".video-container", {
@@ -79,11 +81,13 @@ revealElements.forEach(el => {
     gsap.to(el, {
         opacity: 1,
         y: 0,
-        duration: 2,
-        ease: "expo.out",
+        skewY: 0,
+        scale: 1,
+        duration: 1.8,
+        ease: "power4.out",
         scrollTrigger: {
             trigger: el,
-            start: "top 90%",
+            start: "top 85%",
             toggleActions: "play none none reverse"
         }
     });
